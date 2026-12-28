@@ -28,6 +28,10 @@ interface TvDetailsResponsePartial {
   first_air_date: string;
   name: string;
   original_name: string;
+  seasons: {
+    episode_count: number;
+    season_number: number;
+  }[];
 }
 
 const mutexes = new Map<string, Mutex>();
@@ -125,4 +129,11 @@ export const getTmdbNameAndYear = async (ctx: Context, fetcher: Fetcher, tmdbId:
   const tmdbDetails = await getTmdbMovieDetails(ctx, fetcher, tmdbId, language);
 
   return [tmdbDetails.title, (new Date(tmdbDetails.release_date)).getFullYear(), tmdbDetails.original_title];
+};
+
+/** Amount of episodes by season number, without specials. */
+export const getTmdbSeasonSizes = async (ctx: Context, fetcher: Fetcher, tmdbId: TmdbId): Promise<Map<number, number>> => {
+  const { seasons } = await getTmdbTvDetails(ctx, fetcher, tmdbId);
+
+  return new Map(seasons.filter(season => season.season_number > 0).map(season => [season.season_number, season.episode_count]));
 };

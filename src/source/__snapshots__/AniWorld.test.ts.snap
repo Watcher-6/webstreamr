@@ -1,0 +1,157 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`AniWorld handle frieren s02e01 by imdb id 1`] = `
+[
+  {
+    "meta": {
+      "countryCodes": [
+        "de",
+      ],
+      "referer": "https://aniworld.to/",
+      "title": "Frieren: Beyond Journey's End 2x1 · German dub",
+    },
+    "url": "https://voe.sx/e/fa4tjltvfwmh",
+  },
+  {
+    "meta": {
+      "countryCodes": [
+        "de",
+      ],
+      "referer": "https://aniworld.to/",
+      "title": "Frieren: Beyond Journey's End 2x1 · German dub",
+    },
+    "url": "https://myvidplay.com/e/hmp85xubcom0",
+  },
+  {
+    "meta": {
+      "countryCodes": [
+        "de",
+      ],
+      "referer": "https://aniworld.to/",
+      "title": "Frieren: Beyond Journey's End 2x1 · German dub",
+    },
+    "url": "https://filemoon.to/e/kvwmmb29ra3p",
+  },
+  {
+    "meta": {
+      "countryCodes": [
+        "de",
+      ],
+      "referer": "https://aniworld.to/",
+      "title": "Frieren: Beyond Journey's End 2x1 · German dub",
+    },
+    "url": "https://vidmoly.net/embed-zsj7cghh56h8.html",
+  },
+  {
+    "meta": {
+      "countryCodes": [
+        "ja",
+        "de",
+      ],
+      "referer": "https://aniworld.to/",
+      "title": "Frieren: Beyond Journey's End 2x1 · Japanese, German subs",
+    },
+    "url": "https://voe.sx/e/xocwttktkwkv",
+  },
+  {
+    "meta": {
+      "countryCodes": [
+        "ja",
+        "de",
+      ],
+      "referer": "https://aniworld.to/",
+      "title": "Frieren: Beyond Journey's End 2x1 · Japanese, German subs",
+    },
+    "url": "https://myvidplay.com/e/h9g2v7u7oyfl",
+  },
+  {
+    "meta": {
+      "countryCodes": [
+        "ja",
+        "de",
+      ],
+      "referer": "https://aniworld.to/",
+      "title": "Frieren: Beyond Journey's End 2x1 · Japanese, German subs",
+    },
+    "url": "https://filemoon.to/e/931sje53x354",
+  },
+  {
+    "meta": {
+      "countryCodes": [
+        "ja",
+        "de",
+      ],
+      "referer": "https://aniworld.to/",
+      "title": "Frieren: Beyond Journey's End 2x1 · Japanese, German subs",
+    },
+    "url": "https://vidmoly.net/embed-3mg4a8j458c9.html",
+  },
+]
+`;
+
+exports[`AniWorld handle your name 1`] = `
+[
+  {
+    "meta": {
+      "countryCodes": [
+        "de",
+      ],
+      "referer": "https://aniworld.to/",
+      "title": "Your Name. · German dub",
+    },
+    "url": "https://voe.sx/e/gkj2mygu6xl2",
+  },
+  {
+    "meta": {
+      "countryCodes": [
+        "de",
+      ],
+      "referer": "https://aniworld.to/",
+      "title": "Your Name. · German dub",
+    },
+    "url": "https://myvidplay.com/e/rbwao0rcdrt0",
+  },
+  {
+    "meta": {
+      "countryCodes": [
+        "de",
+      ],
+      "referer": "https://aniworld.to/",
+      "title": "Your Name. · German dub",
+    },
+    "url": "https://filemoon.to/e/0jvzrb7gfm6c",
+  },
+  {
+    "meta": {
+      "countryCodes": [
+        "de",
+      ],
+      "referer": "https://aniworld.to/",
+      "title": "Your Name. · German dub",
+    },
+    "url": "https://vidmoly.net/embed-fmxgcmu67eb0.html",
+  },
+  {
+    "meta": {
+      "countryCodes": [
+        "ja",
+        "de",
+      ],
+      "referer": "https://aniworld.to/",
+      "title": "Your Name. · Japanese, German subs",
+    },
+    "url": "https://voe.sx/e/vubod07uxaep",
+  },
+  {
+    "meta": {
+      "countryCodes": [
+        "ja",
+        "de",
+      ],
+      "referer": "https://aniworld.to/",
+      "title": "Your Name. · Japanese, German subs",
+    },
+    "url": "https://filemoon.to/e/56ey09e9bewm",
+  },
+]
+`;

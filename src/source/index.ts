@@ -1,6 +1,7 @@
 import { envGet, Fetcher } from '../utils';
 import { AllMovieLand } from './AllMovieLand';
 import { AnimeSalt } from './AnimeSalt';
+import { AniWorld } from './AniWorld';
 import { AniZone } from './AniZone';
 import { CineHDPlus } from './CineHDPlus';
 import { Cuevana } from './Cuevana';
@@ -19,6 +20,7 @@ import { FullHDFilmizlesene } from './FullHDFilmizlesene';
 import { HDHub4u } from './HDHub4u';
 import { HiAnime } from './HiAnime';
 import { HomeCine } from './HomeCine';
+import { KellerKino } from './KellerKino';
 import { KinoGer } from './KinoGer';
 import { KinoKing } from './KinoKing';
 import { Kokoshka } from './Kokoshka';
@@ -81,8 +83,10 @@ export const createSources = (fetcher: Fetcher): Source[] => {
     new HomeCine(fetcher),
     new VerHdLink(fetcher),
     // DE
+    new AniWorld(fetcher),
     new Einschalten(fetcher),
     new FilmpalastTO(fetcher),
+    new KellerKino(fetcher),
     new KinoGer(fetcher),
     new KinoKing(fetcher),
     new MegaKino(fetcher),

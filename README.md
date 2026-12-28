@@ -83,7 +83,7 @@ The page works on desktop and mobile.
 | 🇮🇳 Bengali | AllMovieLand |
 | 🇧🇬 Bulgarian | Filmi2k |
 | 🇫🇷 French | Frembed, FrenchCloud, Movix |
-| 🇩🇪 German | Einschalten, Filmpalast, KinoGer, KinoKing, MegaKino, MeineCloud, Movie2k, StreamKiste |
+| 🇩🇪 German | AniWorld, Einschalten, Filmpalast, KellerKino, KinoGer, KinoKing, MegaKino, MeineCloud, Movie2k, StreamKiste |
 | 🇮🇳 Gujarati | HDHub4u |
 | 🇮🇳 Hindi | 4KHDHub, AllMovieLand, AnimeSalt, HDHub4u, MalluMV, MoviesDrive, TamilYogi |
 | 🇮🇹 Italian | Eurostreaming, MostraGuarda, VixSrc |
@@ -130,6 +130,8 @@ This fork is based on [webstreamr/webstreamr](https://github.com/webstreamr/webs
 | **Vidnest** | Multi-language fallback source (vidnest.fun) for movies and series by TMDB ID, like Vidrock. Its API responses are AES-GCM encrypted and decrypted locally, without a third-party service. HLS streams are relayed through the add-on; the relay now also labels fragmented-MP4 segments disguised as images as video. |
 | **AniZone** | Anime source (anizone.to) for movies and series. TMDB/IMDb IDs are mapped to AniList/MyAnimeList entries (via arm.haglund.dev and AniList), so TMDB seasons that hold several anime seasons are split correctly, e.g. Frieren S01E29 is episode 1 of the second season. Streams are 1080p multi-audio HLS (Japanese plus dubs such as English, German, French, Spanish, Portuguese, Hindi, Tamil). The softsub languages AniZone offers are listed in the stream title; they are separate .ass files on the site and are not passed on to Stremio yet. |
 | **HiAnime** | Anime source using HiAnime's MegaPlay player (megaplay.buzz), keyed by AniList ID through the same TMDB/IMDb mapping as AniZone. Each episode comes as Japanese audio with subtitles and as English dub, 1080p HLS through the add-on relay. Subtitles (VTT, up to nine languages) are passed on to Stremio through the relay, which now also serves subtitle files that need a Referer. |
+| **AniWorld** | Anime source (aniworld.to) for series and standalone movies, matched by IMDb ID, with German dub, German subtitles and English subtitles (burned in, the stream title says which). Seasons are lined up by counting episodes against Cinemeta or TMDB, so Jujutsu Kaisen S01E25 on TMDB is found as episode 1 of season 2. If the seasons cannot be lined up, no stream is returned instead of a wrong episode. Vidmoly links play directly; VOE, DoodStream and FileMoon need MediaFlow Proxy. |
+| **KellerKino** | German source (kellerkino.to) for movies and series, matched by IMDb ID. Its links are on VOE and DoodStream, so it only returns streams with MediaFlow Proxy configured. |
 | **Vidmoly** | Extractor for vidmoly embeds, which play directly as HLS without MediaFlow Proxy. |
 | **Updated domains** | Moved domains for Cuevana, 4KHDHub, Frembed, HDHub4u, StreamKiste, Kokoshka and Movix. |
 

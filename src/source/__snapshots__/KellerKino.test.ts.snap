@@ -1,0 +1,56 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`KellerKino handle matrix 1`] = `
+[
+  {
+    "meta": {
+      "countryCodes": [
+        "de",
+      ],
+      "referer": "https://kellerkino.to/filme/2085-matrix.html",
+      "title": "Matrix",
+    },
+    "url": "https://voe.sx/e/zchq6atsamrq",
+  },
+]
+`;
+
+exports[`KellerKino handle yellowjackets s02e03 1`] = `
+[
+  {
+    "meta": {
+      "countryCodes": [
+        "de",
+      ],
+      "referer": "https://kellerkino.to/serien/179-yellowjackets.html",
+      "title": "Yellowjackets 2x3",
+    },
+    "url": "https://voe.sx/e/mrwt10dfylv6",
+  },
+]
+`;
+
+exports[`KellerKino only uses german links of supported hosters 1`] = `
+[
+  {
+    "meta": {
+      "countryCodes": [
+        "de",
+      ],
+      "referer": "https://kellerkino.to/filme/999992-synthetic.html",
+      "title": "Synthetic",
+    },
+    "url": "https://voe.sx/e/synthetic001",
+  },
+  {
+    "meta": {
+      "countryCodes": [
+        "de",
+      ],
+      "referer": "https://kellerkino.to/filme/999992-synthetic.html",
+      "title": "Synthetic",
+    },
+    "url": "https://myvidplay.com/e/synthetic002",
+  },
+]
+`;

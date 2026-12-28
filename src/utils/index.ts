@@ -16,5 +16,6 @@ export * from './lazy-extract';
 export * from './manifest';
 export * from './media-flow-proxy';
 export * from './resolution';
+export * from './season';
 export * from './secretbox';
 export * from './tmdb';
