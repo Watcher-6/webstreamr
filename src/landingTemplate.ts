@@ -721,7 +721,7 @@ const renderSection = (id: string, title: string, hint: string, body: string, co
     ${body}
   </section>`;
 
-export function landingTemplate(manifest: CustomManifest) {
+export function landingTemplate(manifest: CustomManifest, trackingScript?: string) {
   const logo = manifest.logo || 'https://dl.strem.io/addon-logo.png';
   const htmlBackgroundAttributes = manifest.background
     ? ` class="custom-background" style="background-image: url(${manifest.background});"`
@@ -804,6 +804,7 @@ export function landingTemplate(manifest: CustomManifest) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>${STYLESHEET}</style>
+  ${trackingScript ?? ''}
 </head>
 <body>
   <main class="page">

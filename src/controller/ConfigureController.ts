@@ -2,7 +2,7 @@ import { Request, Response, Router } from 'express';
 import { Extractor } from '../extractor';
 import { landingTemplate } from '../landingTemplate';
 import { Source } from '../source';
-import { buildManifest, isElfHostedInstance, parseConfigParam } from '../utils';
+import { buildManifest, envGet, isElfHostedInstance, parseConfigParam } from '../utils';
 
 export class ConfigureController {
   public readonly router: Router;
@@ -35,6 +35,7 @@ export class ConfigureController {
     const manifest = buildManifest(this.sources, this.extractors, config);
 
     res.setHeader('content-type', 'text/html');
-    res.send(landingTemplate(manifest));
+    // URLs with a config can contain the MediaFlow Proxy password, which must not end up in analytics
+    res.send(landingTemplate(manifest, req.params['config'] ? undefined : envGet('TRACKING_SCRIPT')));
   };
 }

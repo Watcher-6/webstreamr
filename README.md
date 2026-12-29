@@ -217,6 +217,7 @@ All layers are stored in memory and in SQLite files under [`CACHE_DIR`](#cache_d
 | [`MANIFEST_NAME`](#manifest_name) | `WebStreamr` | Add-on manifest name. |
 | [`PORT`](#port) | `51546` | Port of the web server. |
 | [`PROXY_CONFIG`](#proxy_config) | — | Per-domain HTTP / SOCKS proxies. |
+| [`TRACKING_SCRIPT`](#tracking_script) | — | Analytics script tag for the install page. |
 
 #### `TMDB_ACCESS_TOKEN`
 
@@ -289,6 +290,10 @@ Proxies to use per domain. Supports minimatch. E.g. `example.com:http://USERNAME
 
 Some hosters are picky about IPs. A residential IP works best.
 Otherwise use a VPN / proxy like Cloudflare WARP.
+
+#### `TRACKING_SCRIPT`
+
+HTML added to the `<head>` of the install page, e.g. an Umami or Plausible script tag: `<script defer src="https://analytics.example.com/script.js" data-website-id="..."></script>`. It is left out on pages opened with an existing configuration (`/<config>/configure`), because their URL can contain the MediaFlow Proxy password.
 
 ## MediaFlow Proxy
 
