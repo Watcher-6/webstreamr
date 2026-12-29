@@ -2,20 +2,22 @@ import { Mutex } from 'async-mutex';
 import { Request, Response, Router } from 'express';
 import winston from 'winston';
 import { ExtractorRegistry } from '../extractor';
-import { contextFromRequestAndResponse, Fetcher, selectLazyUrlResult } from '../utils';
+import { contextFromRequestAndResponse, Fetcher, selectLazyUrlResult, trackPlay } from '../utils';
 
 export class ExtractController {
   public readonly router: Router;
 
   private readonly logger: winston.Logger;
+  private readonly fetcher: Fetcher;
   private readonly extractorRegistry: ExtractorRegistry;
 
   private readonly locks = new Map<string, Mutex>();
 
-  public constructor(logger: winston.Logger, _fetcher: Fetcher, extractorRegistry: ExtractorRegistry) {
+  public constructor(logger: winston.Logger, fetcher: Fetcher, extractorRegistry: ExtractorRegistry) {
     this.router = Router();
 
     this.logger = logger;
+    this.fetcher = fetcher;
     this.extractorRegistry = extractorRegistry;
 
     this.router.get('/extract', this.extract.bind(this));
@@ -70,6 +72,7 @@ export class ExtractController {
         return;
       }
 
+      void trackPlay(ctx, this.fetcher, req.query['play']);
       res.redirect(urlResult.url.href);
     });
 

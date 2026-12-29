@@ -19,3 +19,4 @@ export * from './resolution';
 export * from './season';
 export * from './secretbox';
 export * from './tmdb';
+export * from './tracking';

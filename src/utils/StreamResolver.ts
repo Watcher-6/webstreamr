@@ -14,6 +14,7 @@ import { envGet, envGetAppName } from './env';
 import { Id } from './id';
 import { flagFromCountryCode } from './language';
 import { getClosestResolution } from './resolution';
+import { markPlayUrl } from './tracking';
 
 interface ResolveResponse {
   streams: Stream[];
@@ -242,7 +243,7 @@ export class StreamResolver {
           index === self.findIndex(t => t.url.href === urlResult.url.href),
         )
         .map(urlResult => ({
-          ...this.buildUrl(urlResult),
+          ...this.buildUrl({ ...urlResult, url: markPlayUrl(ctx, urlResult.url, type, id) }),
           name: this.buildName(ctx, urlResult),
           title: this.buildTitle(ctx, urlResult),
           ...(urlResult.subtitles?.length && {

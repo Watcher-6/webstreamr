@@ -217,6 +217,8 @@ All layers are stored in memory and in SQLite files under [`CACHE_DIR`](#cache_d
 | [`MANIFEST_NAME`](#manifest_name) | `WebStreamr` | Add-on manifest name. |
 | [`PORT`](#port) | `51546` | Port of the web server. |
 | [`PROXY_CONFIG`](#proxy_config) | — | Per-domain HTTP / SOCKS proxies. |
+| [`TRACKING_EVENTS_URL`](#tracking_events_url) | — | Umami endpoint for opened and played titles. |
+| [`TRACKING_WEBSITE_ID`](#tracking_events_url) | — | Umami website ID for these events. |
 | [`TRACKING_SCRIPT`](#tracking_script) | — | Analytics script tag for the install page. |
 
 #### `TMDB_ACCESS_TOKEN`
@@ -290,6 +292,15 @@ Proxies to use per domain. Supports minimatch. E.g. `example.com:http://USERNAME
 
 Some hosters are picky about IPs. A residential IP works best.
 Otherwise use a VPN / proxy like Cloudflare WARP.
+
+#### `TRACKING_EVENTS_URL`
+
+Umami endpoint for events sent by the add-on, e.g. `https://analytics.example.com/api/send`. Needs `TRACKING_WEBSITE_ID` too.
+
+- `title-opened`: streams of a movie or episode were requested. Stremio may also do this in advance for the next episode.
+- `play-started`: a stream served by the add-on (HLS relay, `/extract` links) was played. Direct links to a hoster never reach the add-on and are not counted.
+
+Only the title is sent, no IP address or configuration. The same title of the same user counts once in 3 hours. If others use your instance, tell them about it, e.g. with [`CONFIGURATION_DESCRIPTION`](#configuration_description).
 
 #### `TRACKING_SCRIPT`
 

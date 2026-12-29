@@ -9,6 +9,7 @@ import { Context } from '../types';
 import {
   cachedLookup,
   contextFromRequestAndResponse,
+  Fetcher,
   HLS_SEGMENT_SNIFF_LENGTH,
   HlsProxyTarget,
   isHlsSegmentDisguised,
@@ -16,6 +17,7 @@ import {
   parseHlsProxyToken,
   rewriteHlsPlaylist,
   stripHlsSegmentDisguise,
+  trackPlay,
 } from '../utils';
 
 const MAX_ATTEMPTS = 5;
@@ -48,16 +50,18 @@ export class HlsProxyController {
   public readonly router: Router;
 
   private readonly logger: winston.Logger;
+  private readonly fetcher: Fetcher;
   private readonly axios: AxiosInstance;
 
   // segment URL -> the segment after it, learned from relayed media playlists
   private readonly nextSegments = new Map<string, HlsProxyTarget>();
   private readonly prefetched = new Map<string, PrefetchEntry>();
 
-  public constructor(logger: winston.Logger) {
+  public constructor(logger: winston.Logger, fetcher: Fetcher) {
     this.router = Router();
 
     this.logger = logger;
+    this.fetcher = fetcher;
     this.axios = axios.create({
       httpAgent: new HttpAgent({ keepAlive: true, lookup: cachedLookup }),
       httpsAgent: new HttpsAgent({ keepAlive: true, lookup: cachedLookup }),
@@ -84,6 +88,9 @@ export class HlsProxyController {
       res.status(502).send('Upstream unavailable');
       return;
     }
+
+    // only the URL handed out with the stream is marked, not the playlists it links to
+    void trackPlay(ctx, this.fetcher, req.query['play']);
 
     const content = response.data as string;
     const playlistUrl = new URL(response.request?.res?.responseUrl ?? target.url.href);

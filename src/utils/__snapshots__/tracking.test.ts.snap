@@ -1,0 +1,28 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`tracking sends the title but nothing about the user 1`] = `
+[
+  "https://analytics.example.com/api/send",
+  {
+    "payload": {
+      "data": {
+        "id": "603",
+        "title": "The Matrix (1999)",
+        "type": "movie",
+      },
+      "hostname": "localhost",
+      "name": "title-opened",
+      "title": "The Matrix (1999)",
+      "url": "/title-opened/movie/603",
+      "website": "some-id",
+    },
+    "type": "event",
+  },
+  {
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 WebStreamr",
+    },
+    "timeout": 5000,
+  },
+]
+`;

@@ -3,21 +3,23 @@ import { Request, Response, Router } from 'express';
 import { ContentType } from 'stremio-addon-sdk';
 import winston from 'winston';
 import { Source } from '../source';
-import { contextFromRequestAndResponse, envIsProd, Id, ImdbId, StreamResolver, TmdbId } from '../utils';
+import { contextFromRequestAndResponse, envIsProd, Fetcher, Id, ImdbId, StreamResolver, TmdbId, trackEvent } from '../utils';
 
 export class StreamController {
   public readonly router: Router;
 
   private readonly logger: winston.Logger;
+  private readonly fetcher: Fetcher;
   private readonly sources: Source[];
   private readonly streamResolver: StreamResolver;
 
   private readonly locks = new Map<string, Mutex>();
 
-  public constructor(logger: winston.Logger, sources: Source[], streams: StreamResolver) {
+  public constructor(logger: winston.Logger, fetcher: Fetcher, sources: Source[], streams: StreamResolver) {
     this.router = Router();
 
     this.logger = logger;
+    this.fetcher = fetcher;
     this.sources = sources;
     this.streamResolver = streams;
 
@@ -49,6 +51,7 @@ export class StreamController {
     }
 
     this.logger.info(`Search stream for type "${type}" and id "${rawId}" for ip ${ctx.ip}`, ctx);
+    void trackEvent(ctx, this.fetcher, 'title-opened', type, id);
 
     const sources = this.sources.filter(source => source.countryCodes.filter(countryCode => countryCode in ctx.config).length);
 
