@@ -9,6 +9,7 @@ import winston from 'winston';
 import { ConfigureController, ExtractController, HlsProxyController, ManifestController, StreamController } from './controller';
 import { BlockedError, logErrorAndReturnNiceString } from './error';
 import { createExtractors, ExtractorRegistry } from './extractor';
+import { createHealthRouter } from './routes/health';
 import { createSources, Source } from './source';
 import { HomeCine } from './source/HomeCine';
 import { MeineCloud } from './source/MeineCloud';
@@ -53,6 +54,13 @@ const extractors = createExtractors(fetcher);
 
 const addon = express();
 addon.set('trust proxy', true);
+
+// Health endpoint: mounted BEFORE the rate limiter so monitoring is never
+// throttled, and exempt from the CORS/Cache-Control middleware because its
+// body is dynamic and meant for local probes (Docker, k8s, Prometheus).
+addon.use(createHealthRouter(fetcher, {
+  degradedThreshold: parseInt(envGet('HEALTH_DEGRADED_THRESHOLD') ?? '') || 5,
+}));
 
 if (envIsProd()) {
   // players fetch HLS segments every few seconds, the relay is protected by signed URLs instead
