@@ -1,0 +1,95 @@
+name: webstreamr
+
+services:
+  webstreamr:
+    build:
+      context: https://github.com/Watcher-6/webstreamr.git#main
+    image: webstreamr:latest
+    pull_policy: build
+    container_name: webstreamr
+    restart: unless-stopped
+    ports:
+      - "51546:51546"
+    environment:
+      # --- Required ---
+      - TMDB_ACCESS_TOKEN=${TMDB_ACCESS_TOKEN}
+
+      # --- Persistence ---
+      - CACHE_DIR=/cache
+      # - CACHE_FILES_DELETE_ON_START=true  # uncomment after changing domains/proxies
+
+      # --- FlareSolverr ---
+      - FLARESOLVERR_ENDPOINT=http://flaresolverr:8191
+      - FLARESOLVERR_TIMEOUT=${FLARESOLVERR_TIMEOUT:-45000}
+      - FLARESOLVERR_SESSION_IDLE_TIMEOUT=${FLARESOLVERR_SESSION_IDLE_TIMEOUT:-120000}
+
+      # --- Caching ---
+      - STREAM_CACHE_TTL=${STREAM_CACHE_TTL:-3600000}
+      - STREAM_PARTIAL_CACHE_TTL=${STREAM_PARTIAL_CACHE_TTL:-300000}
+      - STREAM_RESOLVE_TIMEOUT=${STREAM_RESOLVE_TIMEOUT:-6000}
+
+      # --- Circuit breaker ---
+      - CIRCUIT_BREAKER_THRESHOLD=${CIRCUIT_BREAKER_THRESHOLD:-5}
+      - CIRCUIT_BREAKER_COOLDOWN=${CIRCUIT_BREAKER_COOLDOWN:-300000}
+
+      # --- Health endpoint ---
+      - HEALTH_DEGRADED_THRESHOLD=${HEALTH_DEGRADED_THRESHOLD:-5}
+
+      # --- HLS relay ---
+      # - HLS_PROXY_URL=https://relay.example.com  # uncomment if behind a CDN
+      # - HLS_PROXY_SECRET=change-me                # uncomment to pin a secret
+
+      # --- Optional ---
+      # - DISABLED_SOURCES=frembed,vidsrc
+      # - DISABLED_EXTRACTORS=doodstream,vidsrc
+      # - PROXY_CONFIG=example.com:http://USER:PASS@IP:PORT,*:socks5://172.17.0.1:1080
+      # - MANIFEST_ID=webstreamr
+      # - MANIFEST_NAME=WebStreamr
+      # - CONFIGURATION_DESCRIPTION=<p>My custom description</p>
+    volumes:
+      - webstreamr-cache:/cache
+    depends_on:
+      flaresolverr:
+        condition: service_started
+    healthcheck:
+      # Uses node (always present) so it works regardless of whether the base
+      # image ships wget or curl.
+      test:
+        - "CMD"
+        - "node"
+        - "-e"
+        - "require('http').get('http://127.0.0.1:51546/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - webstreamr
+
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    container_name: flaresolverr
+    restart: unless-stopped
+    environment:
+      - LOG_LEVEL=${FLARESOLVERR_LOG_LEVEL:-info}
+      - LOG_HTML=false
+      - CAPTCHA_SOLVER=none
+      - TZ=${TZ:-Europe/Paris}
+    # No ports exposed — FlareSolverr is only reachable from the webstreamr
+    # service on the internal network.
+    networks:
+      - webstreamr
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8191/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  webstreamr-cache:
+    driver: local
+
+networks:
+  webstreamr:
+    driver: bridge
