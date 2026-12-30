@@ -1,12 +1,12 @@
 import { Router, Request, Response } from 'express';
-import { Fetcher } from '../utils/Fetcher';
+import { Fetcher } from '../utils';
 
 /**
- * Health endpoint that exposes circuit-breaker state and overall status.
+ * Health endpoint exposing circuit-breaker state and overall status.
  * Suitable for Docker healthcheck, Kubernetes liveness probes, and monitoring.
  *
  * HTTP 200 → healthy
- * HTTP 503 → degraded (threshold reached)
+ * HTTP 503 → degraded (degradedThreshold hosts currently open)
  */
 export function createHealthRouter(fetcher: Fetcher, opts?: { degradedThreshold?: number }): Router {
   const router = Router();
