@@ -58,8 +58,8 @@ Build the image straight from this fork and run it:
 
 ```shell
 docker build -t webstreamr https://github.com/Watcher-6/webstreamr.git#main
-docker run -d --name webstreamr -p 51546:51546 \
+docker run -d --name webstreamr -p 51547:51546 \
   -e TMDB_ACCESS_TOKEN="YOUR_TOKEN" \
-  -v webstreamr-cache:/cache \
   -e CACHE_DIR=/cache \
+  -v webstreamr-cache:/cache \
   webstreamr
