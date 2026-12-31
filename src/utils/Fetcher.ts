@@ -165,9 +165,8 @@ export class Fetcher {
     return false;
   }
 
-  public async head(ctx: Context, url: URL, requestConfig?: CustomRequestConfig): Promise<Record<string, string>> {
-    const response = await this.queuedFetch(ctx, url, { ...requestConfig, method: 'HEAD' });
-    return response.headers as unknown as Record<string, string>;
+  public async head(ctx: Context, url: URL, requestConfig?: CustomRequestConfig): Promise<AxiosResponse['headers']> {
+    return (await this.queuedFetch(ctx, url, { ...requestConfig, method: 'HEAD' })).headers;
   }
 
   public async getFinalRedirectUrl(ctx: Context, url: URL, requestConfig?: CustomRequestConfig, maxCount = 10, count?: number): Promise<URL> {
@@ -584,11 +583,12 @@ export class Fetcher {
     });
   }
 
-  private scheduleFlareSolverrSessionDestroy(ctx: Context, endpoint: string, session: string, mutex: Mutex): void {
+  private scheduleFlareSolverrSessionDestroy(ctx: Context, endpoint: string, session: string, mutex?: Mutex): void {
+    const effectiveMutex = mutex ?? new Mutex();
     clearTimeout(this.flareSolverrIdleTimers.get(session));
     const idleTimeout = parseInt(envGet('FLARESOLVERR_SESSION_IDLE_TIMEOUT') ?? '') || this.DEFAULT_FLARESOLVERR_SESSION_IDLE_TIMEOUT;
     const timer = setTimeout(async () => {
-      await mutex.runExclusive(async () => {
+      await effectiveMutex.runExclusive(async () => {
         try {
           await this.queuedFetch(ctx, new URL('/v1', endpoint), {
             method: 'POST',
